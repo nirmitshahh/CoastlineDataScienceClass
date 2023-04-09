@@ -26,3 +26,21 @@ housing_data$price <- 50000 +
 head(housing_data)
 summary(housing_data)
 
+# Data visualization
+p1 <- ggplot(housing_data, aes(x = sqft, y = price)) +
+  geom_point(alpha = 0.6, color = "steelblue") +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Square Footage vs Price", 
+       x = "Square Feet", 
+       y = "Price ($)") +
+  theme_minimal()
+print(p1)
+
+p2 <- ggplot(housing_data, aes(x = factor(bedrooms), y = price)) +
+  geom_boxplot(fill = "lightgreen") +
+  labs(title = "Price by Number of Bedrooms",
+       x = "Bedrooms",
+       y = "Price ($)") +
+  theme_minimal()
+print(p2)
+
