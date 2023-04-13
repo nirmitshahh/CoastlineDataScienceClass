@@ -44,3 +44,12 @@ p2 <- ggplot(housing_data, aes(x = factor(bedrooms), y = price)) +
   theme_minimal()
 print(p2)
 
+# Build regression model
+model <- lm(price ~ sqft + bedrooms + bathrooms + age + location_score, 
+            data = housing_data)
+summary(model)
+
+# Model diagnostics
+plot(model, which = 1)  # Residuals vs Fitted
+plot(model, which = 2)  # Q-Q plot
+
