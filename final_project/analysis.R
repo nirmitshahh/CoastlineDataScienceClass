@@ -53,3 +53,19 @@ summary(model)
 plot(model, which = 1)  # Residuals vs Fitted
 plot(model, which = 2)  # Q-Q plot
 
+# Additional analysis: correlation matrix
+numeric_vars <- housing_data[, c("sqft", "bedrooms", "bathrooms", "age", "location_score", "price")]
+cor_matrix <- cor(numeric_vars)
+print(cor_matrix)
+
+# Summary statistics by bedroom count
+bedroom_summary <- housing_data %>%
+  group_by(bedrooms) %>%
+  summarise(
+    count = n(),
+    avg_price = mean(price),
+    avg_sqft = mean(sqft),
+    .groups = 'drop'
+  )
+print(bedroom_summary)
+
