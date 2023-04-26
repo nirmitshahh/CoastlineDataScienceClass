@@ -21,3 +21,14 @@ print(results)
 coefficients <- summary(model)$coefficients
 print(coefficients)
 
+# Model performance metrics
+r_squared <- summary(model)$r.squared
+adj_r_squared <- summary(model)$adj.r.squared
+cat("R-squared:", r_squared, "\n")
+cat("Adjusted R-squared:", adj_r_squared, "\n")
+
+# Final conclusion
+cat("\n=== Project Conclusion ===\n")
+cat("The model shows that square footage, location score, and number of bedrooms\n")
+cat("are the most significant predictors of housing prices.\n")
+
